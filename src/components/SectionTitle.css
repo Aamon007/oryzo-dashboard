@@ -1,0 +1,46 @@
+.section-title {
+  margin-bottom: var(--space-4);
+  position: relative;
+}
+
+.section-title.align-center { text-align: center; }
+.section-title.align-left { text-align: left; }
+
+.section-title-eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-1);
+  padding: 4px 14px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+}
+
+.section-title-heading {
+  margin-bottom: var(--space-1);
+}
+
+.section-title-subtitle {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.align-left .section-title-subtitle { margin: 0; }
+
+.section-title-rule {
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: var(--space-2) auto 0;
+  border-radius: var(--r-full);
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.align-left .section-title-rule { margin-left: 0; }

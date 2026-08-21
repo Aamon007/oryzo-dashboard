@@ -1,0 +1,110 @@
+.cart-page { position: relative; z-index: 2; }
+
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-6) 0;
+  text-align: center;
+}
+.cart-empty-icon {
+  font-size: 3.5rem;
+  margin-bottom: var(--space-1);
+  animation: float 5s ease-in-out infinite;
+}
+.cart-empty h1 { margin: 0; }
+.cart-empty p { color: var(--text-soft); }
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.cart-items-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-1);
+}
+.cart-items-header h2 { margin: 0; font-size: 1.3rem; }
+
+.cart-clear-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+.cart-clear-btn:hover { color: var(--error); }
+
+.cart-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.cart-continue {
+  margin-top: var(--space-2);
+}
+
+.cart-summary {
+  padding: var(--space-3);
+  position: sticky;
+  top: 96px;
+}
+.cart-summary-title {
+  font-size: 1.3rem;
+  margin-bottom: var(--space-2);
+}
+
+.cart-summary-rows {
+  margin: 0 0 var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.cart-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+.cart-summary-row dt { color: var(--text-soft); font-size: 0.95rem; }
+.cart-summary-row dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text);
+}
+.cart-summary-total {
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--border);
+}
+.cart-summary-total dt { font-size: 1.05rem; color: var(--text); font-weight: 700; }
+.cart-summary-total dd { font-size: 1.4rem; }
+
+.cart-summary-note {
+  font-size: 0.85rem;
+  color: var(--primary);
+  margin-bottom: var(--space-1);
+}
+
+.cart-summary-back {
+  display: block;
+  margin-top: var(--space-1);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+.cart-summary-back:hover { color: var(--primary); }
+
+@media (max-width: 768px) {
+  .cart-layout { grid-template-columns: 1fr; }
+  .cart-summary { position: static; }
+}
