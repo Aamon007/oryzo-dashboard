@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ProductGrid from '../components/ProductGrid';
+import ProductModal from '../components/ProductModal';
 import { products, categories } from '../data/products';
 import './Shop.css';
 
@@ -20,12 +21,20 @@ export default function Shop() {
   const [category, setCategory] = useState(initialCategory);
   const [sort, setSort] = useState('featured');
   const [loading, setLoading] = useState(true);
+  const [modalProduct, setModalProduct] = useState(null);
+
+  const priceBounds = useMemo(() => {
+    const prices = products.map((p) => p.price);
+    return { min: Math.floor(Math.min(...prices)), max: Math.ceil(Math.max(...prices)) };
+  }, []);
+
+  const [priceRange, setPriceRange] = useState([priceBounds.min, priceBounds.max]);
 
   useEffect(() => {
     setLoading(true);
     const t = setTimeout(() => setLoading(false), 350);
     return () => clearTimeout(t);
-  }, [query, category, sort]);
+  }, [query, category, sort, priceRange]);
 
   useEffect(() => {
     const c = searchParams.get('category');
@@ -42,6 +51,9 @@ export default function Shop() {
     setSearchParams(searchParams, { replace: true });
   };
 
+  const openModal = (product) => setModalProduct(product);
+  const closeModal = () => setModalProduct(null);
+
   const filtered = useMemo(() => {
     let list = [...products];
     if (category !== 'All') {
@@ -53,6 +65,8 @@ export default function Shop() {
         (p) => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
       );
     }
+    const [minP, maxP] = priceRange;
+    list = list.filter((p) => p.price >= minP && p.price <= maxP);
     switch (sort) {
       case 'price-asc': list.sort((a, b) => a.price - b.price); break;
       case 'price-desc': list.sort((a, b) => b.price - a.price); break;
@@ -61,7 +75,7 @@ export default function Shop() {
       default: list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
     }
     return list;
-  }, [category, query, sort]);
+  }, [category, query, sort, priceRange]);
 
   return (
     <div className="shop">
@@ -107,6 +121,39 @@ export default function Shop() {
             </div>
           </div>
 
+          {/* Price Filter */}
+          <div className="shop-price-filter glass">
+            <label className="shop-price-label">
+              Price Range: <strong>${priceRange[0]}</strong> – <strong>${priceRange[1]}</strong>
+            </label>
+            <div className="shop-price-sliders">
+              <input
+                type="range"
+                min={priceBounds.min}
+                max={priceBounds.max}
+                value={priceRange[0]}
+                onChange={(e) => {
+                  const val = Number(e.target.value);
+                  setPriceRange((prev) => [Math.min(val, prev[1]), prev[1]]);
+                }}
+                className="price-range-input"
+                aria-label="Minimum price"
+              />
+              <input
+                type="range"
+                min={priceBounds.min}
+                max={priceBounds.max}
+                value={priceRange[1]}
+                onChange={(e) => {
+                  const val = Number(e.target.value);
+                  setPriceRange((prev) => [prev[0], Math.max(val, prev[0])]);
+                }}
+                className="price-range-input"
+                aria-label="Maximum price"
+              />
+            </div>
+          </div>
+
           {/* Categories */}
           <div className="shop-categories" role="tablist" aria-label="Filter by category">
             <button
@@ -134,9 +181,11 @@ export default function Shop() {
             </span>
           </div>
 
-          <ProductGrid products={filtered} loading={loading} />
+          <ProductGrid products={filtered} loading={loading} onOpenModal={openModal} />
         </div>
       </section>
+
+      <ProductModal product={modalProduct} open={!!modalProduct} onClose={closeModal} />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './ProductCard.css';
 
-export default function ProductCard({ product, index = 0 }) {
+export default function ProductCard({ product, index = 0, onOpenModal }) {
   const { addToCart } = useCart();
   const { ref, visible } = useScrollReveal();
 
@@ -49,12 +49,13 @@ export default function ProductCard({ product, index = 0 }) {
             Add to Cart
           </button>
 
-          <Link
-            to={`/product/${product.id}`}
+          <button
+            type="button"
             className="btn btn-secondary btn-sm"
+            onClick={() => onOpenModal?.(product)}
           >
             View Details
-          </Link>
+          </button>
         </div>
       </div>
 
@@ -108,4 +109,5 @@ ProductCard.propTypes = {
     bestSeller: PropTypes.bool,
   }).isRequired,
   index: PropTypes.number,
+  onOpenModal: PropTypes.func,
 };

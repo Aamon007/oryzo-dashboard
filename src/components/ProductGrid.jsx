@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import ProductCard from './ProductCard';
 import './ProductGrid.css';
 
-export default function ProductGrid({ products: list, loading }) {
+export default function ProductGrid({ products: list, loading, onOpenModal }) {
   if (loading) {
     return (
       <div className="product-grid">
@@ -24,7 +24,7 @@ export default function ProductGrid({ products: list, loading }) {
   return (
     <div className="product-grid">
       {list.map((p, i) => (
-        <ProductCard key={p.id} product={p} index={i} />
+        <ProductCard key={p.id} product={p} index={i} onOpenModal={onOpenModal} />
       ))}
     </div>
   );
@@ -45,4 +45,5 @@ ProductGrid.propTypes = {
     bestSeller: PropTypes.bool,
   })),
   loading: PropTypes.bool,
+  onOpenModal: PropTypes.func,
 };
